@@ -14,7 +14,6 @@ static func burst(parent: Node3D, pos: Vector3, spell_id: String, scale := 1.0) 
 			_particles(parent, pos, 40, 1.6, 11.0 * scale, 0.09 * scale, -5.0,
 				[Color(1, 0.8, 0.4), Color(1, 0.4, 0.05), Color(1, 0.2, 0, 0)])
 			flash(parent, pos, Color(1, 0.55, 0.2), 9.0 * scale)
-			ring(parent, pos, Color(1, 0.5, 0.15), 3.2 * scale)
 		"ice":
 			_particles(parent, pos, 34, 0.8, 6.0 * scale, 0.3 * scale, -9.0,
 				[Color(1, 1, 1), Color(0.4, 0.85, 1), Color(0.2, 0.5, 1, 0)])
@@ -42,7 +41,7 @@ static func glow_material(color: Color, energy := 2.0) -> StandardMaterial3D:
 ## Traînée attachée à un projectile.
 static func trail(color: Color, additive := true) -> CPUParticles3D:
 	var p := _make_particles(28, 0.45, 0.6, 0.34,
-		[color.lightened(0.5) if additive else Color(color, 0.7), color, Color(color, 0)], additive)
+		[color.lightened(0.2) if additive else Color(color, 0.7), color, Color(color, 0)], additive)
 	p.one_shot = false
 	p.explosiveness = 0.0
 	p.gravity = Vector3.ZERO

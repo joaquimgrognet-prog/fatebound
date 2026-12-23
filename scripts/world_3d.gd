@@ -79,7 +79,7 @@ func _build_light() -> void:
 	env.fog_enabled = true
 	env.fog_aerial_perspective = 0.7
 	env.fog_sun_scatter = 0.25
-	env.fog_density = 0.0035
+	env.fog_density = 0.0016
 	env.volumetric_fog_albedo = Color(1, 0.96, 0.9)
 	env.volumetric_fog_anisotropy = 0.65
 	env.volumetric_fog_length = 70.0
@@ -105,6 +105,8 @@ func _build_light() -> void:
 
 ## 0 = léger, 1 = élevé, 2 = cinéma (illumination globale et brume volumétrique).
 func apply_quality(level: int) -> void:
+	for lamp in _lamps:
+		lamp.shadow_enabled = level >= 2
 	_environment.ssao_enabled = level >= 1
 	_environment.ssil_enabled = level >= 2
 	_environment.sdfgi_enabled = level >= 2
@@ -121,10 +123,10 @@ func _blend_night(k: float) -> void:
 	_sun.light_color = Color(1, 0.84, 0.66).lerp(Color(0.5, 0.66, 1), k)
 	_environment.ambient_light_energy = lerpf(1.7, 1.1, k)
 	_environment.fog_light_color = Color(0.66, 0.68, 0.72).lerp(Color(0.035, 0.06, 0.13), k)
-	_environment.volumetric_fog_density = lerpf(0.007, 0.016, k)
+	_environment.volumetric_fog_density = lerpf(0.0045, 0.012, k)
 	_sky.set_shader_parameter("night", k)
-	_sky.set_shader_parameter("zenith", Color(0.1, 0.23, 0.48).lerp(Color(0.006, 0.014, 0.05), k))
-	_sky.set_shader_parameter("horizon", Color(0.72, 0.68, 0.64).lerp(Color(0.05, 0.085, 0.18), k))
+	_sky.set_shader_parameter("zenith", Color(0.07, 0.22, 0.55).lerp(Color(0.006, 0.014, 0.05), k))
+	_sky.set_shader_parameter("horizon", Color(0.66, 0.7, 0.76).lerp(Color(0.05, 0.085, 0.18), k))
 	_sky.set_shader_parameter("cloud_lit", Color(1, 0.85, 0.7).lerp(Color(0.1, 0.14, 0.25), k))
 	_sky.set_shader_parameter("cloud_dark", Color(0.42, 0.4, 0.5).lerp(Color(0.015, 0.025, 0.06), k))
 	for lamp in _lamps:
@@ -199,7 +201,7 @@ func _build_village() -> void:
 		var lamp := OmniLight3D.new()
 		lamp.light_color = Color(1, 0.6, 0.25)
 		lamp.light_energy = 1.2
-		lamp.shadow_enabled = true
+		lamp.shadow_enabled = false
 		lamp.omni_range = 13.0
 		lamp.position = spot + Vector3.UP * 1.8
 		add_child(lamp)
@@ -228,7 +230,7 @@ func _dress_house(body: Node3D) -> void:
 			box.call(Vector3(0.13, 0.14, 2.7), Vector3(x, y, 0), beam)
 	for z: float in [-1.0, 1.0]:
 		var angle := atan2(1.5, 1.3)
-		box.call(Vector3(3.7, 0.13, 2.4), Vector3(0, 3.3, z * 0.72), Mats.pbr("roof", 0.6, Color.WHITE, false), Vector3(z * angle, 0, 0))
+		box.call(Vector3(3.7, 0.13, 2.4), Vector3(0, 3.3, z * 0.72), Mats.pbr("roof", 4.5, Color.WHITE, false), Vector3(z * angle, 0, 0))
 	box.call(Vector3(3.75, 0.14, 0.2), Vector3(0, 4.14, 0), beam)
 	box.call(Vector3(0.5, 1.9, 0.5), Vector3(0.95, 3.9, -0.55), Mats.pbr("stone", 0.8, Color(0.9, 0.85, 0.8), true, true))
 	for z: float in [-1.0, 1.0]:

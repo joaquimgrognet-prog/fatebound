@@ -134,13 +134,13 @@ func _initialize() -> void:
 	await press("swap_world")
 	check(main.world == main.island, "Tab : retour sur l'île")
 	await press("swap_world")
-	for cell: Vector2i in [Vector2i(23, 1), Vector2i(2, 13), Vector2i(23, 13)]:
+	for cell: Vector2i in [Vector2i(23, 1), Vector2i(1, 13), Vector2i(23, 13)]:
 		for e in get_nodes_in_group("enemy_2d"):
 			e.free()
 		mage.position = crypt.cell_center(cell)
 		await wait(15)
 	check(game.shards["2d"] == 3, "3 éclats dans la crypte")
-	mage.position = crypt.cell_center(Vector2i(14, 8))
+	mage.position = crypt.cell_center(Vector2i(15, 8))
 	await wait(15)
 	check(main.world == main.island, "la sortie ramène sur l'île")
 	for id: String in game.FEATURES:

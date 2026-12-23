@@ -36,7 +36,9 @@ func height(x: float, z: float) -> float:
 		var d := Vector2(x, z).distance_to(Vector2(site.x, site.y))
 		h = lerpf(site.w, h, smoothstep(site.z * 0.75, site.z * 1.6, d))
 	var edge := Vector2(x, z).length() + _noise.get_noise_2d(x * 2.0, z * 2.0) * 5.0
-	return lerpf(h, -4.0, smoothstep(28.0, 39.0, edge))
+	h = lerpf(h, -4.0, smoothstep(28.0, 39.0, edge))
+	# Le fond plonge au bord : l'eau y devient opaque et rejoint l'horizon.
+	return h - 16.0 * smoothstep(33.0, 41.0, Vector2(x, z).length())
 
 
 func ground(x: float, z: float) -> Vector3:
@@ -104,7 +106,7 @@ func _plant_trees() -> void:
 	while placed.size() < TREES and tries < 4000:
 		tries += 1
 		var p := Vector2(rng.randf_range(-34, 34), rng.randf_range(-34, 34))
-		if not _is_free(p.x, p.y, 0.5) or placed.any(func(q: Vector2) -> bool: return p.distance_to(q) < 2.3):
+		if not _is_free(p.x, p.y, 2.2) or placed.any(func(q: Vector2) -> bool: return p.distance_to(q) < 2.3):
 			continue
 		placed.append(p)
 		# Les feuillus poussent en bosquets, les sapins ailleurs.

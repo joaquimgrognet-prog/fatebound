@@ -18,8 +18,16 @@ func _ready() -> void:
 	sphere.radius = 0.3
 	collision.shape = sphere
 	add_child(collision)
-	Walker.part(self, Walker.ball_mesh(0.24), Vector3.ZERO, data.color, 4.0)
-	add_child(Vfx.trail(data.color))
+	if data.id == "ice":
+		var shard := Sculpt.node(self, Sculpt.crystal(0.09, 0.8), Sculpt.crystal_material(data.color, 2.5))
+		shard.quaternion = Quaternion(Vector3.UP, direction)
+	else:
+		Walker.part(self, Walker.ball_mesh(0.1), Vector3.ZERO, Color(1, 0.75, 0.35), 5.0)
+	var tail := Vfx.trail(data.color)
+	tail.amount = 70
+	tail.lifetime = 0.4
+	tail.scale_amount_max = 2.0
+	add_child(tail)
 	var light := OmniLight3D.new()
 	light.light_color = data.color
 	light.light_energy = 3.5

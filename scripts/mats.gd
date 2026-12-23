@@ -260,7 +260,7 @@ uniform vec3 horizon : source_color = vec3(0.86, 0.68, 0.5);
 uniform vec3 cloud_lit : source_color = vec3(1.0, 0.86, 0.7);
 uniform vec3 cloud_dark : source_color = vec3(0.36, 0.38, 0.5);
 uniform float night = 0.0;
-uniform float cover = 0.5;
+uniform float cover = 0.44;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vnoise(vec2 p) {
 	vec2 i = floor(p), f = fract(p);
@@ -277,7 +277,7 @@ void sky() {
 	vec3 sun = LIGHT0_DIRECTION;
 	float s = max(dot(EYEDIR, sun), 0.0);
 	vec3 c = mix(horizon, zenith, pow(up, 0.42));
-	c += LIGHT0_COLOR * (pow(s, 6.0) * 0.22 + pow(s, 60.0) * 0.5) * (1.0 - night * 0.7);
+	c += LIGHT0_COLOR * (pow(s, 6.0) * 0.05 + pow(s, 60.0) * 0.16) * (1.0 - night * 0.7);
 	if (night > 0.01) {
 		vec2 g = EYEDIR.xz / (abs(EYEDIR.y) + 0.35) * 90.0;
 		float star = hash(floor(g));
@@ -290,7 +290,7 @@ void sky() {
 		float k = smoothstep(1.0 - cover, 1.32 - cover, d + fbm(p * 2.7) * 0.18);
 		float thick = fbm(p + 3.7 + sun.xz * 0.16);
 		vec3 lit = mix(cloud_lit, cloud_dark, smoothstep(0.35, 0.75, thick));
-		lit += LIGHT0_COLOR * pow(s, 10.0) * (1.0 - k) * 0.8;
+		lit += LIGHT0_COLOR * pow(s, 10.0) * (1.0 - k) * 0.25;
 		c = mix(c, lit, k * smoothstep(0.0, 0.16, EYEDIR.y) * 0.92);
 	}
 	COLOR = c;

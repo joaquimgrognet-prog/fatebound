@@ -26,7 +26,7 @@ func _ready() -> void:
 	_wander = home
 	_materials = Sculpt.hooded(model, Color(0.075, 0.06, 0.1), Color(0.1, 0.07, 0.13), {"wraith": true, "seed": randi() % 50}).materials
 	for material: ShaderMaterial in _materials:
-		material.set_shader_parameter("rim", Color(0.45, 0.12, 0.75, 0.35))
+		material.set_shader_parameter("rim", Color(0.4, 0.12, 0.7, 0.06))
 	model.scale = Vector3.ONE * randf_range(1.05, 1.3)
 	var void_material := StandardMaterial3D.new()
 	void_material.albedo_color = Color(0.005, 0.0, 0.01)

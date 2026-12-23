@@ -49,9 +49,20 @@ func _build_model() -> void:
 	add_child(_model)
 	_model.rotation.y = PI
 	Sculpt.hooded(_model, Color(0.1, 0.14, 0.3), Color(0.055, 0.075, 0.17), {"seed": 3})
-	var skin := Mats.pbr("plaster", 2.0, Color(0.8, 0.56, 0.44), true, true)
-	Sculpt.node(_model, Sculpt.ball(0.125, 1.2), skin, Vector3(0, 1.62, 0.04))
-	Sculpt.node(_model, Sculpt.ball(0.021, 1.6), skin, Vector3(0, 1.615, 0.17))
+	var skin := Mats.pbr("plaster", 2.0, Color(0.95, 0.76, 0.66), true, true)
+	var white := Mats.cloth(Color(0.78, 0.78, 0.82))
+	Sculpt.node(_model, Sculpt.ball(0.115, 1.25), skin, Vector3(0, 1.6, 0.015))
+	Sculpt.node(_model, Sculpt.tube_mesh(PackedVector3Array([Vector3(0, 1.655, 0.115), Vector3(0, 1.62, 0.145), Vector3(0, 1.59, 0.155), Vector3(0, 1.578, 0.12)]),
+		PackedFloat32Array([0.012, 0.017, 0.021, 0.012]), 10), skin)
+	var eye := StandardMaterial3D.new()
+	eye.albedo_color = Color(0.03, 0.04, 0.06)
+	eye.roughness = 0.05
+	for side: float in [-1.0, 1.0]:
+		Sculpt.node(_model, Sculpt.ball(0.013), eye, Vector3(side * 0.042, 1.632, 0.118))
+		Sculpt.node(_model, Sculpt.tube_mesh(PackedVector3Array([Vector3(side * 0.018, 1.652, 0.128), Vector3(side * 0.045, 1.664, 0.124), Vector3(side * 0.078, 1.65, 0.098)]),
+			PackedFloat32Array([0.009, 0.012, 0.005]), 8, 0.1), white)
+		Sculpt.node(_model, Sculpt.tube_mesh(PackedVector3Array([Vector3(side * 0.004, 1.568, 0.145), Vector3(side * 0.045, 1.555, 0.14), Vector3(side * 0.075, 1.51, 0.115)]),
+			PackedFloat32Array([0.013, 0.014, 0.003]), 8, 0.1), white)
 	# Barbe argentée.
 	var beard: Array[Vector2] = [Vector2(1.22, 0.008), Vector2(1.34, 0.055), Vector2(1.48, 0.1), Vector2(1.58, 0.105)]
 	Sculpt.node(_model, Sculpt.lathe(beard, 30, 0.35, 13, 0.02, 2.9, 7), Mats.cloth(Color(0.72, 0.72, 0.76)), Vector3(0, 0, 0.1), Vector3(0, PI, 0))
